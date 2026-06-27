@@ -1,0 +1,30 @@
+# Build artifacts
+build/
+*.exe
+*.obj
+*.mod
+*.o
+
+# Large generated results
+sci_slope_study/results/
+results/
+output/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+
+# Local editor and system files
+.vscode/
+.DS_Store
+Thumbs.db

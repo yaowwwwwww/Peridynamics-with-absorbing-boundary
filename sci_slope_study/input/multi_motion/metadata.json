@@ -1,0 +1,30 @@
+[
+  {
+    "name": "helena_hmc180",
+    "description": "1935 Helena Montana-01, Carroll College, 180 component",
+    "source": "NHERI SimCenter GroundMotionUtilities; PEER RSN1",
+    "original_dt_s": 0.01,
+    "selected_window_start_s": 0.0,
+    "selected_duration_s": 20.0,
+    "detrend": "linear",
+    "taper_s": 0.5,
+    "processed_unscaled_pga_m_s2": 1.5764902545224304,
+    "scaled_pga_m_s2": 9.577004,
+    "dominant_fourier_frequency_hz": 2.498750624687656,
+    "output": "input\\multi_motion\\helena_hmc180_scaled.txt"
+  },
+  {
+    "name": "northridge_rinaldi228",
+    "description": "PEER NGA STRONG MOTION DATABASE RECORD Northridge-01, 1/17/1994, Rinaldi Receiving Sta, 228 ACCELERATION TIME SERIES IN UNITS OF G PEER RECORD: RSN1063_NORTHR_RR228.AT2",
+    "source": "NHERI SimCenter MDOF example; PEER RSN1063",
+    "original_dt_s": 0.01,
+    "selected_window_start_s": 0.0,
+    "selected_duration_s": 20.0,
+    "detrend": "linear",
+    "taper_s": 0.5,
+    "processed_unscaled_pga_m_s2": 8.571569092366312,
+    "scaled_pga_m_s2": 9.577004,
+    "dominant_fourier_frequency_hz": 0.7496251874062968,
+    "output": "input\\multi_motion\\northridge_rinaldi228_scaled.txt"
+  }
+]

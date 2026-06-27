@@ -1,0 +1,5 @@
+right_boundary=absorbing
+wave_speed=  3.13667175E+03
+source_x=  1.00250000E+02
+probe_x=  3.50250000E+02
+length=  5.00000000E+02

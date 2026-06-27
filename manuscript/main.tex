@@ -1,0 +1,964 @@
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{booktabs,multirow}
+\usepackage{graphicx}
+\usepackage{siunitx}
+\usepackage[hidelinks]{hyperref}
+\usepackage[numbers,sort&compress]{natbib}
+
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\vect}[1]{\bm{#1}}
+
+\title{Effects of Discontinuous-Joint Geometry on the Seismic Response of Rock Slopes}
+\author{Wuwen Yao, Maohong Li, Xiaoping Zhou}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The seismic response of rock slopes depends on both ground-motion characteristics
+and the internal structure of the rock mass. However, many numerical studies do not
+separate the effects of discontinuity geometry from those of input-frequency
+content. This study uses bond-based peridynamics to conduct a controlled dynamic
+analysis of a jointed rock slope. A common numerical model is subjected to
+systematic variations in discontinuous-joint geometry, three recorded motions scaled
+to the same peak ground acceleration, and idealized frequency-controlled pulses.
+Monitoring profiles and full-field response maps characterize the magnitude and
+spatial distribution of seismic amplification.
+The results show that rock-bridge continuity is the dominant geometric control
+within the investigated parameter range: longer intact bridges suppress the
+amplification associated with nearly persistent discontinuities. Larger joint
+overlap and changes in relative joint position mainly redistribute the response in
+the middle--upper slope, while joint inclination produces a non-monotonic effect
+because the strongest response depends on how the discontinuity traces intersect the
+free-face amplification zone. The comparison of recorded motions and
+frequency-controlled pulses further indicates that joint-controlled amplification is
+more pronounced for inputs with stronger intermediate- and high-frequency content.
+Overall, the results identify the middle--upper slope as the principal high-response
+region and clarify how discontinuous-joint geometry modifies relative seismic demand
+under fixed-joint dynamic-response assumptions.
+\end{abstract}
+
+\noindent\textbf{Keywords:} discontinuous joint; rock slope; seismic
+amplification; rock bridge; dynamic response
+
+\section{Introduction}
+
+Earthquake-induced rock-slope instability remains a major concern for engineering
+projects in mountainous regions, transportation corridors, hydropower facilities,
+and post-earthquake hazard assessment. Rock-slope response reflects the combined effects of
+ground-motion characteristics, slope topography, free-surface reflections, and
+rock-mass discontinuities. Classical studies on
+topographic effects have shown that steep slopes can amplify seismic motion near the
+slope surface and crest, with the amplification depending on the relation between
+seismic wavelength and slope geometry
+\citep{geli1988,ashford1997,bouckovalas2005}. Field investigations and landslide
+inventories also show that coseismic rock-slope failures are often spatially related
+to ridge geometry, slope aspect, and local site amplification
+\citep{harpJibson1996,sepulveda2005pacoima,sepulveda2005chichi,meunier2008,yin2009}.
+For rock slopes, however, the internal structural planes make the problem more
+complex than a homogeneous topographic site-response problem.
+
+Joints, bedding planes, weak interlayers, and other discontinuities alter seismic
+response through wave reflection and transmission and through changes in local
+deformability. Laboratory
+and theoretical studies have shown that rock joints can substantially influence wave
+transmission across discontinuities \citep{pyrakNolte1990,li2013,chen2015}. At the
+slope scale, shaking-table tests and numerical simulations have also shown that
+discontinuous joints and weak structural planes redistribute acceleration and
+displacement response within the slope
+\citep{bhasin2004,latha2010,fan2016,song2018,yang2020,che2016}. Field and numerical
+studies of large rock-slope instabilities further indicate that slope-scale resonance,
+topographic amplification, and structural controls can interact during earthquake
+loading \citep{gischig2015}. Recent numerical
+studies have examined jointed rock slopes under different seismic-input
+assumptions, including obliquely incident waves and non-persistent structural planes
+\citep{huang2018,fan2018,gu2025}. These studies demonstrate that the dynamic response
+of a jointed slope is jointly controlled by input motion, topography, and discontinuity
+geometry.
+
+Although the importance of discontinuities is well recognized, the individual
+geometric effects of non-persistent joints remain insufficiently resolved. In natural slopes,
+discontinuities are rarely fully persistent; instead, they are interrupted by intact
+rock bridges and may occur as overlapping or en-echelon segments. Rock bridges are
+important because they provide the remaining load-transfer path between discontinuity
+segments and can control progressive connection of a potential sliding surface
+\citep{einstein1983,tuckey2016,bonillaSierra2015,scholtes2015,garcia2018}. Existing slope studies
+commonly vary several geometric descriptors simultaneously, including joint dip angle,
+spacing, persistence, bridge length, and input wave condition. As a result, it remains
+difficult to determine whether the observed amplification is mainly caused by
+rock-bridge length, segment overlap, relative joint position, joint inclination, or
+the frequency characteristics of the input motion. In addition, many studies report response histories
+at only a limited number of monitoring points, which can obscure the spatial
+redistribution of seismic demand along the slope face and inside the slope.
+
+Peridynamics (PD) provides a useful numerical framework for this problem because the
+equation of motion is written in a nonlocal integral form rather than through spatial
+derivatives \citep{silling2000,sillingAskari2005}. This feature allows discontinuities
+to be represented by modifying bonds that intersect prescribed joint segments, without
+introducing a conventional interface mesh. PD has also been used for elastic-wave
+propagation in nonlocal solids \citep{ma2022}, which makes it suitable for studying how
+discontinuous-joint geometry modifies transient seismic waves in a slope. In the
+present study, the prescribed joints remain fixed during the response calculations.
+The model therefore isolates linear dynamic-response mechanisms associated
+with discontinuity geometry, rather than to simulate frictional sliding, joint closure,
+or new fracture propagation
+\citep{yao2023frictional,yao2022statistical,yao2024gpd}.
+
+This study investigates how discontinuous-joint geometry affects the seismic response
+of a rock slope using a controlled PD numerical study. The peak ground acceleration
+(PGA) is defined as the maximum absolute value of an input acceleration time history,
+and equal-PGA input motions are used to separate waveform and frequency effects from
+simple amplitude scaling. The analysis focuses on four geometric descriptors:
+rock-bridge length, projected overlap length, relative joint position, and joint
+inclination angle. Monitoring profiles on the slope face, crest, and interior are
+combined with full-field PGA maps and displacement-evolution maps to identify both
+the magnitude and the spatial location of dynamic amplification. Additional recorded
+ground motions and frequency-controlled Ricker pulses are used to test whether the
+geometric trends remain consistent under different input-frequency characteristics.
+
+Accordingly, the overarching objective is to determine how discontinuity architecture
+modifies the spatial distribution and amplification of seismic response in jointed
+rock slopes. The specific objectives are:
+\begin{enumerate}
+  \item to clarify how joint continuity, overlap, spatial arrangement, and
+  orientation modify the magnitude and spatial distribution of free-surface
+  amplification;
+  \item to characterize the transition from a broadly distributed topographic
+  response to a localized, discontinuity-controlled response and identify the
+  associated critical regions within the slope;
+  \item to determine the extent to which these geometry-dependent response patterns
+  persist across ground motions with different spectral characteristics, thereby
+  providing a structural basis for the seismic assessment of jointed rock slopes.
+\end{enumerate}
+
+\section{Peridynamic formulation and absorbing-boundary implementation}
+
+Peridynamics (PD) is a nonlocal continuum formulation in which a body is represented
+by material points that interact with neighbouring points within a finite horizon.
+Unlike classical continuum mechanics, its governing equation is expressed through
+spatial integration rather than displacement derivatives. Discontinuities can
+therefore be introduced directly by removing the interactions that cross a prescribed
+joint surface, without constructing a conforming interface mesh. This feature is
+used here to represent the discontinuous joints while retaining a unified formulation
+for dynamic wave propagation through the slope.
+
+For a material point at \(\vect{x}\), the equation of motion is
+\begin{equation}
+ \rho(\vect{x})\ddot{\vect{u}}(\vect{x},t)=
+ \int_{H_{\vect{x}}}\vect{f}(\vect{\eta},\vect{\xi})\,\dd V_{\vect{x}'}
+ +\vect{b}(\vect{x},t),
+ \label{eq:pd-motion}
+\end{equation}
+where \(\vect{\xi}=\vect{x}'-\vect{x}\),
+\(\vect{\eta}=\vect{u}(\vect{x}',t)-\vect{u}(\vect{x},t)\), and
+\(H_{\vect{x}}\) is the horizon of radius \(\delta\). For the prototype
+microelastic brittle model, the bond stretch is
+\begin{equation}
+ s=\frac{\lVert\vect{\xi}+\vect{\eta}\rVert-\lVert\vect{\xi}\rVert}
+ {\lVert\vect{\xi}\rVert},
+\end{equation}
+and the pairwise force takes the form
+\begin{equation}
+ \vect{f}=c\,s\,\mu(s,t)
+ \frac{\vect{\xi}+\vect{\eta}}{\lVert\vect{\xi}+\vect{\eta}\rVert}.
+ \label{eq:pmb}
+\end{equation}
+The bond-status variable \(\mu\) is set to zero for bonds intersected by a prescribed
+joint segment and to one otherwise. It remains fixed in the response analyses so
+that fracture-induced acceleration impulses do not contaminate the comparison of
+joint geometries. The implementation uses \(\delta=3.015\Delta x\), a plane-strain
+formulation, \(\nu=0.25\), and volume and surface corrections.
+
+The physical slope is represented explicitly, whereas the bottom and lateral extents
+of the surrounding rock mass must be truncated. If these artificial boundaries are
+left traction free, outgoing waves return to the slope and can be misinterpreted as
+joint-induced amplification. A local viscous termination is therefore attached to
+the bottom and vertical truncation boundaries. The slope face and the ground surface
+remain traction free.
+
+The treatment follows the normal--tangential dashpot concept of
+\citet{lysmer1969}. For a boundary with outward unit normal \(\vect{n}\) and tangent
+\(\vect{s}\), the resisting traction is
+\begin{equation}
+ \vect{t}^{\,\mathrm{vis}}
+ =-\rho c_p(\vect{v}\cdot\vect{n})\vect{n}
+  -\rho c_s(\vect{v}\cdot\vect{s})\vect{s},
+ \label{eq:viscous}
+\end{equation}
+where \(\vect{v}\) is the material-point velocity and \(\rho\) is the mass density.
+The compressional- and shear-wave velocities for the plane-strain elastic material
+are
+\begin{equation}
+ c_s=\sqrt{\frac{E}{2\rho(1+\nu)}},\qquad
+ c_p=\sqrt{\frac{E(1-\nu)}{\rho(1+\nu)(1-2\nu)}}.
+ \label{eq:wave-speeds}
+\end{equation}
+
+In the discrete model, one layer of material points is placed immediately outside
+each artificial boundary. These points retain the same PD interactions, density,
+spacing \(\Delta x\), and imposed inertial excitation as the adjacent domain points.
+The boundary traction in Eq.~\eqref{eq:viscous} is converted to a force density by
+division by \(\Delta x\). Consequently, the equation of motion for a boundary point
+is written as
+\begin{equation}
+ \rho\ddot{\vect{u}}_i
+ =\vect{f}^{\,\mathrm{PD}}_i+\vect{b}_i
+  +\frac{\vect{t}^{\,\mathrm{vis}}_i}{\Delta x},
+ \label{eq:boundary-motion}
+\end{equation}
+where \(\vect{f}^{\,\mathrm{PD}}_i\) is the internal PD force density and
+\(\vect{b}_i\) is the applied body-force density. At the horizontal bottom boundary,
+the horizontal and vertical velocity components are tangential and normal,
+respectively, and are therefore weighted by \(c_s\) and \(c_p\). At a vertical side
+boundary, the horizontal component is normal and the vertical component is
+tangential, so the two wave-speed coefficients are interchanged. The bottom layer
+includes the two corner points, while the side layers begin above it; hence no
+boundary point receives duplicate corner damping.
+
+This first-order local boundary is exact only for the corresponding normally
+incident plane-wave components. Oblique incidence, mode conversion, and waves
+scattered by the slope and joints can still produce a residual reflection. The
+boundary condition is therefore treated as a numerical truncation device, rather
+than as a theoretical contribution, and its effectiveness for the present
+discretization and analysis window is assessed by the one- and two-dimensional
+reflection checks in Section~\ref{sec:boundary-check}.
+
+The resulting equations, including the viscous force density at the artificial
+boundaries, are integrated explicitly. At each step, bond forces are
+evaluated from the current displacement, acceleration is obtained from the total
+force, velocity is updated by \(\vect{v}^{n+1}=\vect{v}^{n}+\vect{a}^{n}\Delta t\),
+and displacement by
+\(\vect{u}^{n+1}=\vect{u}^{n}+\vect{v}^{n+1}\Delta t\). The neighbor interactions
+are parallelized with OpenMP. The input record is linearly interpolated to the
+integration step.
+
+\section{Verification of the absorbing boundary}
+\label{sec:boundary-check}
+
+\subsection{Verification strategy and model settings}
+
+The absorbing boundary is evaluated at two levels before being applied to the jointed
+slope analyses. In each test, two otherwise identical calculations are performed:
+one with the velocity-proportional boundary in Section~2 and one with the artificial
+boundary left undamped. The comparison therefore isolates the effect of the boundary
+treatment from the material model, spatial discretization, time integration, and
+loading history.
+
+The first test uses a one-dimensional PD bar to quantify reflection under normal
+incidence, for which the local dashpot formulation is expected to be most effective.
+The second test uses the homogeneous two-dimensional slope-shaped domain to examine
+the boundary under the more demanding propagation conditions relevant to the
+subsequent simulations, including multidirectional wave propagation, free-surface
+interaction, and geometric scattering. The two-dimensional model uses the same
+material properties, point spacing, horizon ratio, surface and volume corrections,
+and explicit integration scheme as the slope-response models. Its bottom and
+vertical sides are the artificial boundaries, whereas the ground surface and slope
+face remain traction free.
+
+For the one-dimensional test, performance is measured by the velocity-amplitude
+reflection coefficient
+\begin{equation}
+ R_v=\frac{\max |v_{\mathrm{ref}}(t)|}{\max |v_{\mathrm{inc}}(t)|}.
+ \label{eq:reflection-coefficient}
+\end{equation}
+For the two-dimensional test, acceleration histories and instantaneous acceleration
+fields are compared between the undamped and viscous models. A late-time
+root-mean-square (RMS) reduction is additionally calculated at slope-face points
+P3--P5 after the direct pulse has passed:
+\begin{equation}
+ \eta_{\mathrm{RMS}}
+ =\left(1-\frac{a_{\mathrm{RMS}}^{\mathrm{vis}}}
+ {a_{\mathrm{RMS}}^{\mathrm{und}}}\right)\times100\%.
+ \label{eq:rms-reduction}
+\end{equation}
+Together, the tests assess both the idealized normal-incidence response and the
+residual reflections present in the actual two-dimensional domain.
+
+\subsection{Absorbing-boundary treatment and verification}
+
+A 500-m-long one-dimensional PD bar is used to verify the
+velocity-proportional termination independently of the slope geometry. A 50-Hz
+Ricker acceleration pulse is applied at \(x=100.25\) m, and velocity is recorded at
+\(x=350.25\) m. The left end is absorbing in both calculations; the right end is
+either undamped or viscous. The material properties, horizon ratio, explicit update,
+surface correction, and one-point dashpot form are consistent with those used in
+the slope calculations.
+
+The predicted incident and reflected arrival times are 0.09970 and 0.19519 s, while
+the numerical peaks occur at 0.0997 and 0.1957 s. The incident histories are
+identical before interaction with the right boundary. The reflection coefficient
+decreases from \(R_v=0.9990\) for the undamped end to \(0.01284\) for the viscous end
+(Fig.~\ref{fig:boundary-validation}a), corresponding to a 98.7\% reduction in
+reflected amplitude.
+
+The two-dimensional test uses the homogeneous slope-domain model without prescribed
+joints. A 5-Hz Ricker acceleration pulse is applied horizontally within a circular
+source region of radius 1.5 m centred at \((0,0)\) m, generating a wave field that
+propagates toward the bottom, side, and free-surface boundaries. The responses are
+computed with undamped and viscous truncations. The late-time RMS measure uses the
+2.5--6.0 s interval, after the direct pulse has passed P3--P5, so that the remaining
+motion is governed mainly by waves returning from the truncated boundaries.
+
+The P4 history and acceleration fields show persistent reflections in the
+undamped model but only weak residual motion with the viscous boundary
+(Fig.~\ref{fig:boundary-validation}b--d). The late-time RMS acceleration reductions
+at P3--P5 are 96.2--97.1\%, and the domain-wide RMS reduction at \(t=3.0\) s is
+88.9\%. These results demonstrate effective wave absorption under normal incidence
+and for a representative multidirectional wave field in the slope-shaped domain.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/01_boundary_validation_combined.png}
+\caption{Boundary-reflection verification: (a) probe velocity in the one-dimensional
+normal-incidence test, with the incident- and reflected-wave windows indicated;
+(b) representative acceleration-magnitude history at slope-face point P4 in the
+two-dimensional check; and acceleration-magnitude fields at \(t=3.0\) s for
+(c) undamped and (d) viscous truncations. Panels (c) and (d) use the same colour
+scale.}
+\label{fig:boundary-validation}
+\end{figure}
+
+\section{Slope model, seismic input, and joint configurations}
+
+\subsection{Slope geometry and monitoring layout}
+
+The computational domain is 60 m wide and 50 m high. It comprises a 40-m-high
+trapezoidal slope above a 10-m-thick foundation, with a 30-m-wide crest. The particle spacing is \(\Delta x=0.5\) m and the horizon is
+\(\delta=3.015\Delta x\). Material properties are \(E=24.4\) GPa,
+\(\rho=2480\) kg/m\(^3\), and \(\nu=0.25\). Six monitoring points are placed along
+the slope face, six along the crest, and six inside the slope at corresponding
+elevations. All reported monitoring accelerations are absolute accelerations,
+obtained by adding the input ground acceleration to the relative acceleration from
+the base-excitation formulation.
+\begin{equation}
+ a_{x,i}^{\mathrm{abs}}(t)
+ =a_{x,i}^{\mathrm{rel}}(t)+a_g(t),
+ \label{eq:monitor-absolute-acceleration}
+\end{equation}
+where \(a_{x,i}^{\mathrm{abs}}(t)\) is the reported horizontal absolute
+acceleration at monitoring point \(i\), \(a_{x,i}^{\mathrm{rel}}(t)\) is the
+relative acceleration computed in the base-excited model, and \(a_g(t)\) is the
+input ground acceleration.
+
+The finite-domain boundary treatment is illustrated in
+Fig.~\ref{fig:absorbing-boundary-schematic}. Viscous dashpots are applied only on
+the bottom and vertical truncated boundaries, while the ground surface and slope
+face remain traction free.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.66\textwidth]{figures/02_absorbing_boundary_schematic.png}
+\caption{Schematic of the finite-domain absorbing-boundary treatment. The viscous
+dashpots are applied only on the bottom and vertical truncated boundaries, while
+the ground surface and slope face remain traction free. The sketch also indicates
+the horizontal ground-acceleration input, outgoing wave paths, and slope-face
+monitoring points used for response extraction.}
+\label{fig:absorbing-boundary-schematic}
+\end{figure}
+
+\subsection{Ground-motion suite and scaling}
+
+Three recorded horizontal motions are used to reduce dependence on any single input
+record (Fig.~\ref{fig:motion-suite}). The principal motion is the tapered 20--40 s
+segment of the 2008 Wenchuan earthquake recorded at Wolong station. Two records from
+the PEER NGA strong-motion database \citep{ancheta2014} provide contrasting temporal
+and spectral characteristics: the 180-degree component recorded at Carroll College
+during the 1935 Helena Montana-01 earthquake (RSN1), and the 228-degree component
+recorded at Rinaldi Receiving Station during the 1994 Northridge-01 earthquake
+(RSN1063).
+
+For a controlled record-to-record comparison, each accelerogram is processed as a
+20-s input window and scaled to the Wolong peak ground acceleration (PGA) of
+9.577 m/s\(^2\) (approximately 0.98\(g\)). This equal-PGA scaling is used to compare
+the influence of temporal and spectral characteristics, rather than to define a
+site-specific hazard level. The dominant Fourier frequencies are 2.35 Hz for Wolong,
+2.50 Hz for Helena, and 0.75 Hz for Northridge--Rinaldi; thus, the suite combines one
+predominantly low-frequency record with two records containing broader intermediate-
+and high-frequency content.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/14_ground_motion_suite.png}
+\caption{Equal-PGA ground-motion suite used for the record-to-record comparison:
+(a--c) processed acceleration histories and (d) normalized Fourier amplitude spectra.
+The value in each legend entry is the dominant Fourier frequency.}
+\label{fig:motion-suite}
+\end{figure}
+
+All motions are applied as uniform horizontal base excitation. The time step is
+\(10^{-4}\) s and each 20-s analysis contains 200,000 steps. No gravity initial stress
+is imposed; consequently, the calculations isolate the response to horizontal
+seismic inertia.
+
+\subsection{Joint configurations and response metric}
+
+The joint configurations were designed to represent idealized discontinuity architectures
+that commonly control the dynamic continuity of a rock slope, rather than to
+reproduce one site-specific fracture network. The cases therefore vary the degree
+of intact bridging, segment interaction, relative position, and inclination so that
+their individual influence on seismic-response localization can be compared.
+The bridge series consists of two collinear joint segments separated by an intact
+bridge of 0, 2, 4, 8, or 12 m. The overlap series consists of two parallel offset
+segments with projected overlaps of 0, 6, or 12 m. In the position series, a third
+segment is placed above or below the central discontinuity while the remaining two
+segments are unchanged. These three primary geometry series use a joint inclination
+of \(60^\circ\). A separate angle-sensitivity series then compares the B0 and O12
+geometries at 45\(^\circ\), 60\(^\circ\), and 75\(^\circ\). Monitoring coordinates
+and all segment endpoints implemented in the numerical model are reported in
+Appendix~\ref{app:model-data}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/09_model_cases_monitoring.png}
+\caption{Slope model, monitoring groups, and representative geometries from the
+rock-bridge, overlap, and relative-position series.}
+\label{fig:model-cases}
+\end{figure}
+
+\begin{equation}
+ A_i=\frac{\mathrm{PGA}_i}{\mathrm{PGA}_{\mathrm{in}}},
+ \label{eq:amplification}
+\end{equation}
+where \(A_i\) is the acceleration amplification factor at monitoring point \(i\).
+
+Bond failure is suppressed in all parameter comparisons so that the reported PGA
+reflects dynamic response and geometric amplification rather than fracture-induced
+impulses. The same material properties, discretization, time step, input motion, and
+input scale are used in every case. The complete experiment matrix is reported in
+Appendix~\ref{app:model-data}.
+
+\section{Joint-controlled seismic amplification}
+
+\subsection{Baseline response and effects of bridge and overlap lengths}
+
+The homogeneous slope gives a maximum slope-face amplification factor of 1.075.
+Its six factors are 1.006, 1.075, 1.074, 1.058, 1.027, and 1.026, showing only a
+small variation along the slope face. In the jointed cases, the principal
+amplification zone moves to monitoring points 3 and 4 in the middle--upper slope
+(Fig.~\ref{fig:parametric-response}). The complete point-by-point factors are listed
+in Appendix~\ref{app:model-data}.
+
+Relative to this baseline, the largest departures occur on the slope face near
+the prescribed joints. Increasing the rock-bridge length from 0, 2, 4, and 8 to 12 m
+reduces the maximum slope-face
+factor from 1.492, 1.465, 1.201, and 1.116 to 1.100, respectively
+(Fig.~\ref{fig:parametric-response}a,b). The total reduction from 0 to 12 m is 26.3\%. The largest
+change occurs between 2 and 4 m, after which the curve approaches the homogeneous
+baseline. This trend is consistent with longer intact bridges improving transmission
+continuity and reducing the dynamic contrast associated with a nearly persistent
+joint. The peak
+is at point 4 for B0 and B2, moves to point 3 for B4 and B8, and becomes nearly
+indistinguishable between points 2 and 3 for B12. Rock-bridge length therefore
+controls both the peak magnitude and its position.
+
+In contrast to the bridge-length trend, increasing the projected overlap length from
+0 to 6 and 12 m raises the maximum
+slope-face factor from 1.457 to 1.478 and 1.535, respectively
+(Fig.~\ref{fig:parametric-response}a,c). The increase from 0 to 12 m is 5.4\%. Larger overlap
+is therefore associated with a broader response of the region influenced by the
+offset discontinuities in the middle--upper slope. At point 3, the factor
+increases successively from 1.330 to 1.418 and 1.510; at point 4 it increases from
+1.457 to 1.478 and 1.535. The response increase is therefore spatially coherent over
+points 3--5 rather than being caused by one isolated monitoring value.
+
+Figure~\ref{fig:parametric-response}b--d compares the spatial responses of all cases.
+The short-bridge and long-overlap configurations produce pronounced peaks at points
+3 and 4. In contrast, the 12-m rock bridge gives a nearly uniform response close to
+the homogeneous case. This spatial result is more informative than the maximum
+factor alone because it identifies where joint geometry concentrates seismic demand.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/10_parametric_response_overview.png}
+\caption{Combined parametric response: maximum-response trends and complete
+slope-face PGA profiles for the rock-bridge, overlap, and relative-position series.}
+\label{fig:parametric-response}
+\end{figure}
+
+\subsection{Effects of joint position and inclination}
+
+The upper- and lower-position three-joint arrangements give maximum factors of 1.468
+and 1.347, respectively. The upper arrangement is 8.9\% higher than the lower one.
+Relative position therefore has a measurable influence, although its effect remains
+smaller than the 26.3\% variation across the sampled rock-bridge series
+(Fig.~\ref{fig:parametric-response}d). Because the position series contains only two
+arrangements, this comparison establishes sensitivity to location rather than a
+general monotonic position law.
+
+The position results show that the placement of discontinuities relative to
+the slope face matters in addition to their continuity. To examine this geometric
+dependence further, the angle-sensitivity calculations compare the B0 and O12 geometries at
+45\(^\circ\), 60\(^\circ\), and 75\(^\circ\) while keeping the same slope model, input
+motion, material parameters, and fixed-joint assumptions. Experimental evidence also
+shows that joint inclination can strongly affect the strength, deformation, and
+failure mode of hard rock under cyclic true-triaxial loading \citep{xu2025dilatancy}.
+The 60\(^\circ\) cases are
+the corresponding baseline B0 and O12 simulations discussed above. For B0, the
+maximum slope-face factor is 1.418 at 45\(^\circ\), increases to 1.492 at
+60\(^\circ\), and decreases to 1.388 at 75\(^\circ\)
+(Fig.~\ref{fig:angle-sensitivity}a,b). The hotspot shifts from point 3 at
+45\(^\circ\) to point 4 at 60\(^\circ\) and 75\(^\circ\). For O12, the same
+middle-angle maximum is observed: the maximum factor is 1.282 at 45\(^\circ\),
+1.535 at 60\(^\circ\), and 1.477 at 75\(^\circ\)
+(Fig.~\ref{fig:angle-sensitivity}a,c).
+
+The complete slope-face profiles show that inclination changes both the
+amplitude and the location of the concentrated response. At 60\(^\circ\), both B0
+and O12 produce paired high values at points 3--4. At 45\(^\circ\), the response is
+more concentrated at point 3, especially for B0. At 75\(^\circ\), the maximum remains
+near point 4, but the factor is lower than in the 60\(^\circ\) case. Thus, within the
+sampled range, inclination does not produce a monotonic trend; instead, the largest
+response occurs when the prescribed discontinuities most effectively connect the
+middle--upper slope amplification zone with the free surface.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/18_angle_sensitivity.png}
+\caption{Effect of joint inclination angle under the Wolong motion: (a) maximum
+slope-face PGA factors for B0 and O12 and (b,c) complete six-point slope-face
+profiles.}
+\label{fig:angle-sensitivity}
+\end{figure}
+
+\subsection{Spatial localization and transient deformation}
+
+The full-field maps in Fig.~\ref{fig:field-pga} show that the monitoring-point
+trends are not isolated point effects. The homogeneous slope varies from 0.914 to
+1.084 over the physical domain. B0 reaches 1.547, and 10.78\% of its material points
+have factors above 1.2. In contrast, the B12 map has a field maximum of
+only 1.127 and no point above 1.2. The comparison shows that the 12-m intact bridge
+removes the elongated high-amplification band developed beside the nearly persistent
+B0 discontinuity.
+
+The O0 map reaches 1.486, compared with 1.671 for O12. Moreover, the
+fraction of material points above 1.4 increases from 2.40\% for O0 to 7.05\% for O12.
+Thus, increasing overlap affects not only the peak value but also the spatial extent
+of the middle--upper-slope high-response zone. The common colour scale and overlaid
+joint traces allow these spatial differences to be compared directly.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/05_full_field_pga_response.png}
+\caption{Full-field horizontal PGA factors for the homogeneous slope, the B0--B12
+rock-bridge pair, and the O0--O12 overlap pair. All panels use the same colour scale;
+black--white lines mark prescribed joint segments.}
+\label{fig:field-pga}
+\end{figure}
+
+Figure~\ref{fig:displacement-evolution} complements the peak-acceleration maps with
+the time evolution of relative displacement for O12. The maximum displacement grows
+from 0.839 mm at 4 s to 1.471 mm at 8 s and reaches 3.509 mm at 11 s. The high-
+displacement region changes sides of the overlapping discontinuities between 11 and
+12 s, showing that the joint geometry redirects the transient deformation field as
+the excitation changes phase. The maximum then decreases to 0.506 mm at 14 s and
+0.055 mm at 20 s. This decay indicates that the plotted deformation is predominantly
+transient elastic response under the fixed-joint assumptions, rather than permanent
+slope displacement.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/15_displacement_evolution_o12.png}
+\caption{Evolution of relative displacement magnitude and deformed shape for O12
+under the Wolong motion. All panels use a common displacement colour scale; geometric
+deformation is magnified 1000 times for visibility, and black--white lines show the
+undeformed prescribed joints.}
+\label{fig:displacement-evolution}
+\end{figure}
+
+Figure~\ref{fig:path-comparison} compares the slope-face, crest, and interior paths
+for four representative models. The strong joint-related amplification is confined
+mainly to slope-face points 3--5. The crest response remains close to the input, and
+the corresponding interior path is generally slightly deamplified. Thus, the joint
+effect is a localized free-face response rather than a uniform elevation-dependent
+increase throughout the slope.
+
+The similarity between the homogeneous and B12 panels reflects their comparable
+responses: increasing the intact bridge to 12 m
+reduces the slope-face peak to a profile close to that of the homogeneous slope.
+Likewise, B0 and O12 both produce pronounced peaks at slope-face points 3--4, although
+their point-by-point values are not identical. In contrast, their crest and interior
+curves remain close because the strongest geometry-induced response is localized
+near the discontinuities and free slope face.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/12_monitoring_path_comparison.png}
+\caption{Monitoring-path comparison: (a) slope geometry, monitoring locations, and
+the sequence used by the horizontal axes; and PGA factors along the slope-face,
+crest, and interior paths for (b) the homogeneous slope, (c) B0, (d) B12, and
+(e) O12.}
+\label{fig:path-comparison}
+\end{figure}
+
+\subsection{Frequency sensitivity and record-to-record consistency}
+
+Figure~\ref{fig:input-response} focuses on how the four representative geometries
+modify the Wolong input at slope-face point 4. Each time-domain panel compares one
+model response directly with the input, avoiding overlap among different model
+histories. The spectral panel reports the response-to-input RMS Fourier-amplitude ratio in
+0.5-Hz bands; bands with negligible input amplitude are omitted. H and B12 remain
+close to unity over most retained bands, whereas B0 and O12 show selective
+high-frequency amplification.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/11_input_time_frequency_response.png}
+\caption{Wolong input--response comparison at slope-face point 4: separate absolute
+acceleration histories for (a) H, (b) B0, (c) B12, and (d) O12, each compared with
+the input; and (e) 0.5-Hz-band RMS spectral amplification relative to the input.}
+\label{fig:input-response}
+\end{figure}
+
+To isolate frequency-content effects, the homogeneous, B0, B12, and O12 models are
+also subjected to 2, 5, and 10 Hz Ricker acceleration pulses scaled to the same PGA
+of 9.577 m/s\(^2\). At 2 Hz, all four models remain close to unity: their maximum
+factors are 1.010, 1.057, 1.013, and 1.060, respectively
+(Fig.~\ref{fig:frequency-sensitivity}). At 5 Hz, B0 and O12 increase sharply to
+1.562 and 1.609, whereas H and B12 remain at 1.053 and 1.074. At 10 Hz, the four
+maxima become 1.184, 1.832, 1.300, and 2.075. The long rock bridge therefore
+substantially suppresses the frequency-dependent amplification, while the persistent
+and overlapping discontinuities become increasingly sensitive as frequency rises.
+
+The high-response zone remains near points 3 and 4, but its exact location depends on both
+frequency and geometry. B0 changes from point 4 at 2 and 5 Hz to point 3 at 10 Hz,
+whereas O12 retains its maximum at point 4. This shows that joint geometry affects
+both the amplification magnitude and the spatial response pattern.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/13_frequency_sensitivity.png}
+\caption{Frequency sensitivity under equal-PGA Ricker inputs: maximum factors and
+complete slope-face response profiles for four representative geometries.}
+\label{fig:frequency-sensitivity}
+\end{figure}
+
+The idealized pulses isolate the effect of frequency, whereas the recorded motions
+test whether the same geometric trends persist under more complex temporal and
+spectral characteristics. The three equal-PGA records produce different response
+magnitudes but a consistent
+geometric ranking (Table~\ref{tab:multi-motion} and Fig.~\ref{fig:multi-motion-response}).
+The homogeneous maximum ranges from 1.016 for Northridge to 1.165 for Helena. B0 and
+O12 give the two largest responses for every record, reaching 1.812 and 1.835 under
+Helena. B12 remains much closer to H, with maxima of 1.100, 1.296, and 1.029 under
+Wolong, Helena, and Northridge, respectively. Relative to B0, the 12-m bridge reduces
+the maximum by 26.3\%, 28.4\%, and 15.9\%. Thus, the mitigating effect of bridge
+continuity persists across all three inputs, although its magnitude is record
+dependent.
+
+\begin{table}[htbp]
+\centering
+\caption{Maximum slope-face PGA factors under the three equal-PGA recorded motions.}
+\label{tab:multi-motion}
+\begin{tabular}{lcccccc}
+\toprule
+Motion & H & B0 & B12 & O12 & B12 reduction from B0 & O12 increase over H\\
+\midrule
+Wolong & 1.075 & 1.492 & 1.100 & 1.535 & 26.3\% & 42.8\%\\
+Helena & 1.165 & 1.812 & 1.296 & 1.835 & 28.4\% & 57.4\%\\
+Northridge & 1.016 & 1.223 & 1.029 & 1.254 & 15.9\% & 23.4\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The spatial profiles show their largest departures at points 3 and 4. The B0
+hotspot shifts from point 4 under Wolong and Northridge to point 3 under Helena,
+whereas O12 peaks at point 4 for all records. Thus, the middle--upper slope is a
+consistently identified high-response region in the examined cases, although the
+exact hotspot remains sensitive to the input spectrum.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/16_multi_motion_response.png}
+\caption{Record-to-record comparison for H, B0, B12, and O12: (a) maximum
+slope-face PGA factors and (b--d) complete six-point slope-face profiles.}
+\label{fig:multi-motion-response}
+\end{figure}
+
+The full-field comparison in Fig.~\ref{fig:multi-motion-fields} yields the same
+ranking. Helena field maxima are 1.189, 1.902, 1.328, and 2.068 for H, B0, B12, and
+O12, whereas the corresponding Northridge values are 1.017, 1.248, 1.031, and 1.282.
+Helena therefore excites a broad high-response band beside the discontinuities,
+while the predominantly low-frequency Northridge record produces a weaker and more
+localized contrast. B12 suppresses this band under both records.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/17_multi_motion_field_maps.png}
+\caption{Full-field horizontal PGA factors for the four representative geometries
+under the equal-PGA Helena and Northridge records. All eight panels use the same
+colour scale, and black--white lines mark the prescribed joints.}
+\label{fig:multi-motion-fields}
+\end{figure}
+
+\section{Discussion}
+
+\subsection{Geometry-dependent response}
+
+Laboratory and analytical studies show that fracture stiffness, roughness, filling,
+and wave frequency control reflection and transmission across rock discontinuities
+\citep{pyrakNolte1990,li2013,chen2015}. The present slope-scale results extend that
+general observation by separating four geometric descriptors under identical
+material and loading conditions. The monotonic bridge-length trend is consistent
+with the interpretation that a longer intact bridge reduces the dynamic contrast
+introduced by a nearly persistent traction-free discontinuity. The data do not
+directly measure transmitted energy or joint-tip stress; therefore, stiffness
+continuity is treated as a physically consistent interpretation rather than a
+demonstrated micromechanism.
+
+Increasing overlap produces a smaller but spatially coherent increase at points
+3--5. This suggests that the two offset discontinuities jointly influence a larger
+middle--upper-slope region. The full-field maps support the spatial extent of this
+effect, but they do not by themselves demonstrate wave trapping. The comparison is
+also consistent with the practical importance assigned to discontinuity persistence
+and intact rock bridges in field characterization \citep{tuckey2016}. Among the
+sampled ranges, rock-bridge length produces the largest change in maximum PGA;
+this ranking should not be extrapolated to arbitrary slopes or parameter ranges.
+The inclination-angle tests add a further qualification: changing joint angle does
+not create a simple monotonic response. Instead, the largest sampled response occurs
+at 60\(^\circ\), where the prescribed discontinuities intersect the middle--upper
+slope amplification zone most effectively. This reinforces the need to consider the
+spatial relation between joint traces and the free face, not only scalar descriptors
+such as trace length or overlap.
+
+\subsection{Frequency modulation and spatial localization}
+
+Classical slope-response studies show that topographic amplification depends on the
+ratio between wavelength and slope dimensions \citep{ashford1997,bouckovalas2005}.
+The equal-PGA Ricker calculations reveal an analogous frequency dependence for the
+joint contribution: geometry-related differences are small at 2 Hz and become
+pronounced at 5--10 Hz. The contrast between B0 and B12 indicates that the intact
+bridge moderates this frequency-sensitive response. This interpretation agrees with
+fracture-transmission studies, which report frequency-dependent passage across rock
+joints \citep{pyrakNolte1990,chen2015}.
+
+The recorded-motion comparison further tests this interpretation.
+Helena, which contains appreciable intermediate- and high-frequency energy, produces
+the largest B0 and O12 factors and the broadest high-response zones. The low-frequency
+Northridge record produces the smallest geometric contrasts. Despite this amplitude
+variation, all three records preserve the response ordering and the B12 reduction.
+The combined recorded and idealized inputs therefore indicate that frequency content
+modulates the strength of joint-controlled amplification without reversing the main
+geometric trend in the cases examined.
+
+The largest values occur on the middle--upper slope face, whereas crest and interior
+responses remain comparatively moderate. Hence, elevation alone does not explain the
+response pattern; the relative positions of the free face and discontinuities are
+also required. Similar structure-controlled localization has been observed in
+numerical simulations of jointed rock slopes \citep{ye2022}.
+
+\subsection{Field comparison and engineering implications}
+
+Published observations from instrumented slopes provide a qualitative comparison
+for the simulated spatial pattern, but not a direct validation of the present
+idealized geometry. During
+the 22 November 2014 \(M_{\mathrm{s}}\,6.3\) Kangding earthquake, six instruments in
+the Lengzhuguan section recorded marked spatial variation in horizontal peak ground
+acceleration (PGA) \citep{wang2015monitoring}. Relative to the Guza reference station,
+the strongest motion occurred on the isolated ridge. The station at a slope break
+recorded a higher PGA than the nearby station on a comparatively linear slope, and
+the near-surface instrument in the upper adit recorded a higher PGA than the deeper
+instrument.
+Independent accelerometer observations at Qiaozhuang likewise identified
+site-specific and directional hillslope amplification \citep{luo2014directional}.
+
+Figure~\ref{fig:field-comparison} compares these published field data with the
+Wolong simulations. The two data sets are not compared by absolute magnitude because
+they differ in geometry, material structure, excitation, and reference definition.
+Their common feature is spatially nonuniform response: exposed ridges, slope breaks,
+and near-surface positions are preferentially amplified in the field, while the
+modeled discontinuities concentrate the response at middle--upper slope-face points.
+The field evidence therefore supports the broader interpretation that slope geometry
+and structural heterogeneity can localize seismic demand, but it does not verify the
+specific effects of rock-bridge length or joint overlap quantified here.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/19_field_monitoring_comparison.png}
+\caption{Qualitative comparison with published field monitoring:
+(a) schematic Lengzhuguan monitoring section redrawn from \citet{wang2015monitoring};
+(b) recorded east--west (EW) and north--south (NS) PGA factors during the 2014
+Kangding earthquake, normalized by the 16.4-gal horizontal PGA at the Guza reference
+station; and (c) slope-face PGA factors from the present Wolong simulations. The
+field and numerical factors have different reference definitions and are compared
+only in terms of spatial localization.}
+\label{fig:field-comparison}
+\end{figure}
+
+The similarity in spatial tendency also gives the numerical results a practical
+context. For preliminary seismic assessment, characterizing a discontinuous joint set only by its
+overall trace length can conceal two relevant controls: the intact bridge between
+segments and their projected overlap. The angle results also show that dip direction
+relative to the slope face can change both the hotspot location and the internal
+high-response band. The results suggest prioritizing mapping of rock-bridge
+continuity, overlap geometry, and joint inclination, and inspecting the
+middle--upper free face when the dominant input wavelengths are short relative to
+the slope dimensions. These implications concern relative seismic demand, not a
+factor of safety or a failure threshold.
+
+\section{Conclusions}
+
+This study used a peridynamic slope model with a verified viscous absorbing boundary
+to examine how discontinuous-joint geometry modifies seismic acceleration response.
+The results show that the response cannot be described by slope elevation or input
+peak acceleration alone. Instead, the continuity and spatial arrangement of the
+discontinuities modify the spatial distribution and amplification of seismic
+response along the free slope face.
+
+Within the investigated numerical experiments, rock-bridge continuity exerted the strongest
+control. Increasing the intact bridge from 0 to 12 m reduced the maximum slope-face
+PGA factor by 26.3\% and restored a response profile close to that of the homogeneous
+slope. Increasing joint overlap had the opposite effect, enlarging both the
+amplification magnitude and the affected region in the middle--upper slope. Changes
+in the third-joint position also modified the local response, although less strongly
+than rock-bridge length. The inclination results were non-monotonic, with the largest
+sampled response occurring at \(60^\circ\), indicating that inclination acts
+through its geometric relationship with the slope face and the other discontinuities
+rather than as an independent scalar parameter.
+
+Across the monitoring profiles, published field observations, idealized pulses, and recorded
+motions, the principal amplification zone remained concentrated near the
+middle--upper slope face, while the crest and interior responses were comparatively
+moderate. Input frequency changed the magnitude of amplification but generally did
+not reverse the geometric ranking: persistent and overlapping discontinuities
+produced the strongest responses, whereas a long intact bridge consistently
+suppressed them. These findings indicate that seismic assessment of jointed rock
+slopes should give explicit attention to rock-bridge continuity and discontinuity
+connectivity near the free face. Because the present calculations prescribe fixed,
+traction-free joints and exclude gravity-induced stress, joint contact, friction,
+and progressive fracture, the conclusions apply to transient acceleration response
+rather than permanent deformation or collapse.
+
+\clearpage
+\appendix
+\section{Model coordinates and case definitions}
+\label{app:model-data}
+
+This appendix records the numerical experiment matrix, the full slope-face response
+data, and the coordinate data needed to reproduce the monitoring layout and prescribed
+discontinuities. The origin is at the centre of the computational domain, and all
+coordinates are in metres. Points 1--6 on the slope face are ordered from low to high
+elevation. The crest and interior paths use the corresponding order shown in
+Table~\ref{tab:monitor-coordinates}.
+
+\setcounter{table}{0}
+\renewcommand{\thetable}{A\arabic{table}}
+\renewcommand{\theHtable}{A\arabic{table}}
+
+\begin{table}[htbp]
+\centering
+\caption{Numerical response experiment matrix.}
+\label{tab:cases}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llll}
+\toprule
+Set & Cases & Varied quantity & Bond evolution\\
+\midrule
+Baseline & homogeneous & no joint & fixed bonds\\
+Response & B0, B2, B4, B8, B12 & rock-bridge length (m) & fixed bonds\\
+Response & O0, O6, O12 & projected overlap (m) & fixed bonds\\
+Response & PU, PL & third-joint position & fixed bonds\\
+Angle & B0, O12 & joint inclination angle (45, 60, and 75\(^\circ\)) & fixed bonds\\
+Records & H, B0, B12, O12 & three recorded motions & fixed bonds\\
+Frequency & H, B0, B12, O12 & 2, 5, and 10 Hz Ricker input & fixed bonds\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Slope-face PGA factors for all response cases.}
+\label{tab:face-results}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+Case & Point 1 & Point 2 & Point 3 & Point 4 & Point 5 & Point 6 & Maximum\\
+\midrule
+H   & 1.006 & 1.075 & 1.074 & 1.058 & 1.027 & 1.026 & 1.075\\
+B0  & 0.992 & 1.132 & 1.469 & 1.492 & 1.218 & 0.998 & 1.492\\
+B2  & 0.992 & 1.149 & 1.455 & 1.465 & 1.207 & 1.013 & 1.465\\
+B4  & 0.998 & 1.124 & 1.201 & 1.146 & 1.105 & 1.025 & 1.201\\
+B8  & 1.000 & 1.112 & 1.116 & 1.086 & 1.087 & 1.036 & 1.116\\
+B12 & 1.003 & 1.100 & 1.099 & 1.067 & 1.074 & 1.042 & 1.100\\
+O0  & 0.991 & 1.120 & 1.330 & 1.457 & 1.204 & 1.000 & 1.457\\
+O6  & 0.991 & 1.144 & 1.418 & 1.478 & 1.216 & 1.013 & 1.478\\
+O12 & 0.988 & 1.134 & 1.510 & 1.535 & 1.240 & 0.980 & 1.535\\
+PU  & 1.000 & 1.091 & 1.290 & 1.468 & 1.121 & 1.003 & 1.468\\
+PL  & 0.995 & 1.124 & 1.347 & 1.323 & 1.176 & 1.012 & 1.347\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Coordinates of the slope-face, crest, and interior monitoring points (m).}
+\label{tab:monitor-coordinates}
+\begin{tabular}{c rr rr rr}
+\toprule
+& \multicolumn{2}{c}{Slope face} & \multicolumn{2}{c}{Crest} & \multicolumn{2}{c}{Interior}\\
+Point & $x$ & $y$ & $x$ & $y$ & $x$ & $y$\\
+\midrule
+1 &  9.75 & -14.75 &  -0.25 & 24.75 & -25.25 & -14.75\\
+2 &  7.75 &  -6.75 &  -5.25 & 24.75 & -25.25 &  -6.75\\
+3 &  5.75 &   1.25 & -10.25 & 24.75 & -25.25 &   1.25\\
+4 &  3.75 &   9.25 & -15.25 & 24.75 & -25.25 &   9.25\\
+5 &  1.75 &  17.25 & -20.25 & 24.75 & -25.25 &  17.25\\
+6 & -0.25 &  24.75 & -25.25 & 24.75 & -25.25 &  24.75\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Each row in Table~\ref{tab:joint-coordinates} defines one or more straight joint
+segments by their endpoint pairs. Bonds intersected by these segments are removed
+before dynamic loading and remain inactive throughout the fixed-joint response
+analyses. H denotes the homogeneous case; B, O, PU, and PL denote the rock-bridge,
+overlap, upper-position, and lower-position configurations, respectively.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Joint-segment endpoint coordinates used in the response analyses (m).}
+\label{tab:joint-coordinates}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lll}
+\toprule
+Case & Segment & $(x_1,y_1)\rightarrow(x_2,y_2)$\\
+\midrule
+H & -- & no prescribed joint\\
+B0 & 1 & $(-12.000,18.490)\rightarrow(3.000,-7.490)$\\
+B2 & 1; 2 & $(-12.000,18.490)\rightarrow(-5.000,6.366)$; $(-4.000,4.634)\rightarrow(3.000,-7.490)$\\
+B4 & 1; 2 & $(-12.000,18.490)\rightarrow(-5.500,7.232)$; $(-3.500,3.768)\rightarrow(3.000,-7.490)$\\
+B8 & 1; 2 & $(-12.000,18.490)\rightarrow(-6.500,8.964)$; $(-2.500,2.036)\rightarrow(3.000,-7.490)$\\
+B12 & 1; 2 & $(-12.000,18.490)\rightarrow(-7.500,10.696)$; $(-1.500,0.304)\rightarrow(3.000,-7.490)$\\
+O0 & 1; 2 & $(-11.134,18.990)\rightarrow(-3.634,6.000)$; $(-5.366,5.000)\rightarrow(2.134,-7.990)$\\
+O6 & 1; 2 & $(-11.134,18.990)\rightarrow(-2.134,3.402)$; $(-6.866,7.598)\rightarrow(2.134,-7.990)$\\
+O12 & 1; 2 & $(-11.134,18.990)\rightarrow(-0.634,0.804)$; $(-8.366,10.196)\rightarrow(2.134,-7.990)$\\
+PU & 1--3 & $(-13.000,18.000)\rightarrow(-6.200,7.500)$; $(-4.600,12.700)\rightarrow(2.200,2.700)$; $(-2.800,3.300)\rightarrow(4.000,-7.000)$\\
+PL & 1--3 & $(-13.000,18.000)\rightarrow(-6.200,7.500)$; $(-11.200,8.300)\rightarrow(-4.400,-1.700)$; $(-2.800,3.300)\rightarrow(4.000,-7.000)$\\
+B0-45 & 1 & $(-15.107,16.107)\rightarrow(6.107,-5.107)$\\
+B0-75 & 1 & $(-8.382,19.989)\rightarrow(-0.618,-8.989)$\\
+O12-45 & 1; 2 & $(-14.399,16.814)\rightarrow(0.450,1.964)$; $(-9.450,9.036)\rightarrow(5.399,-5.814)$\\
+O12-75 & 1; 2 & $(-7.416,20.248)\rightarrow(-1.981,-0.037)$; $(-7.019,11.037)\rightarrow(-1.584,-9.248)$\\
+\bottomrule
+\end{tabular}}
+\end{table}
+\clearpage
+
+\section*{Data availability}
+The data and code supporting the findings of this study are available from the
+authors upon reasonable request.
+
+\section*{Declaration of competing interest}
+The authors declare that they have no known competing financial interests or
+personal relationships that could have appeared to influence the work reported in
+this paper.
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}
